@@ -1,18 +1,17 @@
-
 function HomePage() {
   return (
     <main className="home-page">
-      <span className="brand">TaskFlow</span>
+      <span className="brand">My Task Manager</span>
 
-      <h1>Make every task count.</h1>
+      <h1>Different spaces. One organised life.</h1>
 
       <p>
-        Organise your tasks, manage your priorities
-        and stay on top of your goals.
+        Organise your tasks across university, work
+        and personal life, all in one place.
       </p>
 
       <span className="status-label">
-        Personal Task Manager
+        Your Personal Productivity Workspace
       </span>
     </main>
   )

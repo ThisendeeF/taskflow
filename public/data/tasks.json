@@ -1,0 +1,153 @@
+
+[
+  {
+    "id": 1,
+    "title": "Complete ACS coursework",
+    "description": "Develop and test the personal task manager application.",
+    "priority": "High",
+    "status": "In Progress",
+    "category": "University",
+    "dueDate": "2026-12-28",
+    "createdAt": "2026-12-15"
+  },
+  {
+    "id": 2,
+    "title": "Review lecture notes",
+    "description": "Revise React components, state and hooks.",
+    "priority": "Medium",
+    "status": "Pending",
+    "category": "University",
+    "dueDate": "2026-12-20",
+    "createdAt": "2026-12-15"
+  },
+  {
+    "id": 3,
+    "title": "Set up coursework repository",
+    "description": "Create the GitHub repository and initialise the project.",
+    "priority": "High",
+    "status": "Completed",
+    "category": "University",
+    "dueDate": "2026-12-15",
+    "createdAt": "2026-12-14"
+  },
+  {
+    "id": 4,
+    "title": "Prepare weekly progress report",
+    "description": "Summarise completed work and upcoming activities.",
+    "priority": "High",
+    "status": "Pending",
+    "category": "Work",
+    "dueDate": "2026-12-18",
+    "createdAt": "2026-12-15"
+  },
+  {
+    "id": 5,
+    "title": "Review project documentation",
+    "description": "Check technical documentation for missing information.",
+    "priority": "Medium",
+    "status": "In Progress",
+    "category": "Work",
+    "dueDate": "2026-12-21",
+    "createdAt": "2026-12-15"
+  },
+  {
+    "id": 6,
+    "title": "Organise work emails",
+    "description": "Sort important emails and archive completed conversations.",
+    "priority": "Low",
+    "status": "Completed",
+    "category": "Work",
+    "dueDate": "2026-12-14",
+    "createdAt": "2026-12-13"
+  },
+  {
+    "id": 7,
+    "title": "Update monthly budget",
+    "description": "Review expenses and plan upcoming payments.",
+    "priority": "Medium",
+    "status": "Pending",
+    "category": "Personal",
+    "dueDate": "2026-12-25",
+    "createdAt": "2026-12-15"
+  },
+  {
+    "id": 8,
+    "title": "Organise study desk",
+    "description": "Arrange books and clean the workspace.",
+    "priority": "Low",
+    "status": "Completed",
+    "category": "Personal",
+    "dueDate": "2026-12-15",
+    "createdAt": "2026-12-14"
+  },
+  {
+    "id": 9,
+    "title": "Buy household essentials",
+    "description": "Purchase the items on the weekly shopping list.",
+    "priority": "High",
+    "status": "Pending",
+    "category": "Personal",
+    "dueDate": "2026-12-15",
+    "createdAt": "2026-12-14"
+  },
+  {
+    "id": 10,
+    "title": "Go for an evening walk",
+    "description": "Complete a thirty-minute outdoor walk.",
+    "priority": "Low",
+    "status": "Pending",
+    "category": "Health",
+    "dueDate": "2026-12-15",
+    "createdAt": "2026-12-15"
+  },
+  {
+    "id": 11,
+    "title": "Plan weekly workouts",
+    "description": "Prepare an exercise schedule for the upcoming week.",
+    "priority": "Medium",
+    "status": "In Progress",
+    "category": "Health",
+    "dueDate": "2026-12-19",
+    "createdAt": "2026-12-15"
+  },
+  {
+    "id": 12,
+    "title": "Schedule dental appointment",
+    "description": "Contact the clinic to arrange a routine check-up.",
+    "priority": "High",
+    "status": "Pending",
+    "category": "Health",
+    "dueDate": "2026-12-14",
+    "createdAt": "2026-12-10"
+  },
+  {
+    "id": 13,
+    "title": "Back up important files",
+    "description": "Create a backup of important documents.",
+    "priority": "Medium",
+    "status": "Pending",
+    "category": "Other",
+    "dueDate": "2026-12-30",
+    "createdAt": "2026-12-15"
+  },
+  {
+    "id": 14,
+    "title": "Organise downloaded files",
+    "description": "Remove unnecessary files and organise remaining documents.",
+    "priority": "Low",
+    "status": "Completed",
+    "category": "Other",
+    "dueDate": "2026-12-14",
+    "createdAt": "2026-12-12"
+  },
+  {
+    "id": 15,
+    "title": "Explore online learning resources",
+    "description": "Find useful resources for developing new skills.",
+    "priority": "Low",
+    "status": "Pending",
+    "category": "Other",
+    "dueDate": "2026-12-23",
+    "createdAt": "2026-12-15"
+  }
+]
