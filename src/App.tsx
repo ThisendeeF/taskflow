@@ -8,6 +8,7 @@ import NotFoundPage from './pages/NotFoundPage'
 import './App.css'
 import TaskDetailsPage from './pages/TaskDetailsPage'
 import CreateTaskPage from './pages/CreateTaskPage'
+import EditTaskPage from './pages/EditTaskPage'
 
 
 function App() {
@@ -24,6 +25,10 @@ function App() {
           <Route
             path="tasks/:id"
             element={<TaskDetailsPage />}
+          />
+          <Route
+            path="tasks/:id/edit"
+            element={<EditTaskPage />}
           />
           <Route
             path="spaces/:category"

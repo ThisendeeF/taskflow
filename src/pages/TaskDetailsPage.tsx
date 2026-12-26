@@ -4,6 +4,7 @@ import {
   Link,
   useParams,
   useLocation,
+  useNavigate,
 } from 'react-router-dom'
 
 import {
@@ -11,7 +12,11 @@ import {
   CalendarDays,
   CheckCircle2,
   FolderOpen,
+  Pencil,
+  Trash2,
 } from 'lucide-react'
+
+import ConfirmDialog from '../components/ConfirmDialog'
 
 import { useTaskStore } from '../store/taskStore'
 import { formatDate, isOverdue } from '../utils/taskUtils'
@@ -41,6 +46,15 @@ function TaskDetailsPage() {
     (item) => item.id === Number(id)
   )
 
+  const navigate = useNavigate()
+
+  const deleteTask = useTaskStore(
+    (state) => state.deleteTask
+  )
+
+  const [showDeleteDialog, setShowDeleteDialog] =
+    useState(false)
+
   if (!hasLoaded) {
     return <TaskDataStatus />
   }
@@ -64,7 +78,30 @@ function TaskDetailsPage() {
       )
     }
   }
+  const handleDelete = () => {
+    setActionError('')
+    setMessage('')
 
+    try {
+      deleteTask(task.id)
+      setShowDeleteDialog(false)
+
+      navigate('/tasks', {
+        replace: true,
+        state: {
+          message: 'Task deleted successfully.',
+        },
+      })
+    } catch (err) {
+      setShowDeleteDialog(false)
+
+      setActionError(
+        err instanceof Error
+          ? err.message
+          : 'Unable to delete task.'
+      )
+    }
+  }
   return (
     <section className="page">
       <Link className="back-link" to="/tasks">
@@ -141,20 +178,34 @@ function TaskDetailsPage() {
         </dl>
 
         <div className="task-actions">
+          <Link
+            className="primary-button"
+            to={`/tasks/${task.id}/edit`}
+          >
+            <Pencil size={18} aria-hidden="true" />
+            Edit task
+          </Link>
+
           <button
             type="button"
             className="success-button"
             onClick={handleComplete}
             disabled={task.status === 'Completed'}
           >
-            <CheckCircle2
-              size={18}
-              aria-hidden="true"
-            />
+            <CheckCircle2 size={18} aria-hidden="true" />
 
             {task.status === 'Completed'
               ? 'Completed'
               : 'Mark complete'}
+          </button>
+
+          <button
+            type="button"
+            className="danger-button"
+            onClick={() => setShowDeleteDialog(true)}
+          >
+            <Trash2 size={18} aria-hidden="true" />
+            Delete
           </button>
         </div>
 
@@ -170,6 +221,13 @@ function TaskDetailsPage() {
           </p>
         )}
       </article>
+      <ConfirmDialog
+        open={showDeleteDialog}
+        title="Delete task?"
+        message={`Are you sure you want to delete "${task.title}"? This action cannot be undone.`}
+        onConfirm={handleDelete}
+        onCancel={() => setShowDeleteDialog(false)}
+      />
     </section>
   )
 }

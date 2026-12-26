@@ -3,12 +3,19 @@ import { useTaskStore } from '../store/taskStore'
 import TaskDataStatus from '../components/TaskDataStatus'
 import TaskList from '../components/TaskList'
 import AddTaskButton from '../components/AddTaskButton'
+import { useLocation } from 'react-router-dom'
 
 function TasksPage() {
   const tasks = useTaskStore((state) => state.tasks)
   const hasLoaded = useTaskStore(
     (state) => state.hasLoaded
   )
+  const location = useLocation()
+
+  const message =
+    typeof location.state?.message === 'string'
+      ? location.state.message
+      : ''
 
   return (
     <section className="page">
@@ -19,8 +26,12 @@ function TasksPage() {
         </div>
 
         <AddTaskButton />
-    </header>
-
+      </header>
+      {message && (
+        <p className="success-message" role="status">
+          {message}
+        </p>
+      )}
       <TaskDataStatus />
 
       {hasLoaded && (
