@@ -210,4 +210,513 @@
   .page-header h1 {
     font-size: 24px;
   }
+
 }
+/* Dashboard statistics */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.stat-card h2 {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+
+.stat-card p {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.stat-primary p {
+  color: var(--primary);
+}
+
+.stat-warning p {
+  color: #b45309;
+}
+
+.stat-info p {
+  color: #0369a1;
+}
+
+.stat-success p {
+  color: #047857;
+}
+
+/* Completion progress */
+
+.completion-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 28px;
+}
+
+.completion-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.completion-heading h2 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.completion-heading strong {
+  color: var(--primary);
+  font-size: 20px;
+}
+
+.completion-panel p {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 12px 0 0;
+}
+
+.progress-track {
+  height: 8px;
+  background: var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 20px;
+  transition: width 0.25s ease;
+}
+
+/* Dashboard sections */
+
+.dashboard-section {
+  margin-bottom: 32px;
+}
+
+.dashboard-section > h2 {
+  font-size: 21px;
+  margin: 0 0 16px;
+}
+
+.section-description,
+.list-summary {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+/* Workspace cards */
+
+.spaces-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.space-card {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  transition: border-color 0.2s ease;
+}
+
+.space-card:hover {
+  border-color: var(--primary);
+}
+
+.space-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.space-card-heading h3 {
+  font-size: 17px;
+  margin: 0;
+}
+
+.space-card-heading span,
+.space-card p,
+.space-percentage {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.space-card p {
+  margin: 16px 0 10px;
+}
+
+.space-percentage {
+  display: block;
+  margin-top: 10px;
+}
+
+/* Task cards */
+
+.task-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.task-grid > li {
+  min-width: 0;
+}
+
+.task-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  overflow-wrap: anywhere;
+}
+
+.task-card-header,
+.task-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.task-card h3 {
+  font-size: 17px;
+  line-height: 1.5;
+  margin: 16px 0 8px;
+}
+
+.task-description {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0 0 20px;
+}
+
+.task-card-footer {
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  margin-top: auto;
+}
+
+.category-label,
+.task-date {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Priority and status indicators */
+
+.priority-badge,
+.status-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.priority-high {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.priority-medium {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.priority-low {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.status-pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-in-progress {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.status-completed {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.task-date.overdue {
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+/* Responsive dashboard */
+
+@media (max-width: 1100px) {
+  .stats-grid,
+  .spaces-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .task-grid,
+  .spaces-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-card,
+  .task-card,
+  .completion-panel {
+    padding: 16px;
+  }
+
+  .stat-card p {
+    font-size: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-fill,
+  .space-card {
+    transition: none;
+  }
+}
+
+/* Glassmorphism theme */
+
+:root {
+  --primary: #7c3aed;
+  --primary-light: #ede9fe;
+  --background: #f8f7fc;
+  --surface: rgba(255, 255, 255, 0.75);
+  --text: #29213d;
+  --muted: #706780;
+  --border: #e4ddef;
+}
+
+/* Gradient application background */
+
+.app-layout {
+  background:
+    radial-gradient(
+      ellipse at top right,
+      #ddd6fe 0%,
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at bottom left,
+      #e9d5ff 0%,
+      transparent 40%
+    ),
+    #f8f7fc;
+}
+
+/* Frosted glass sidebar */
+
+.sidebar {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.sidebar nav a.active {
+  background: linear-gradient(
+    135deg,
+    #ede9fe,
+    #ddd6fe
+  );
+  color: #5b21b6;
+}
+
+/* Shared glass card properties */
+
+.stat-card,
+.space-card,
+.task-card,
+.completion-panel {
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 18px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  box-shadow:
+    0 8px 24px rgba(76, 29, 149, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Pastel statistics cards */
+
+.stat-primary {
+  background: linear-gradient(
+    135deg,
+    #e9e5fe,
+    #d6cdfe
+  );
+}
+
+.stat-warning {
+  background: linear-gradient(
+    135deg,
+    #fffbeb,
+    #ffedd5
+  );
+}
+
+.stat-info {
+  background: linear-gradient(
+    135deg,
+    #eff6ff,
+    #dbeafe
+  );
+}
+
+.stat-success {
+  background: linear-gradient(
+    135deg,
+    #f0fdf4,
+    #d1fae5
+  );
+}
+
+/* Lavender glass workspace cards */
+
+.space-card {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.85),
+    rgba(221, 214, 254, 0.65),
+    rgba(237, 233, 254, 0.8)
+  );
+}
+
+.space-card-heading h3 {
+  color: #4c1d95;
+}
+
+.space-card .progress-track {
+  background: rgba(167, 139, 250, 0.25);
+}
+
+.space-percentage {
+  color: #6d28d9;
+  font-weight: 600;
+}
+
+/* Purple gradient completion panel */
+
+.completion-panel {
+  background: linear-gradient(
+    120deg,
+    #7737df,
+    #7c3aed,
+    #8b5cf6
+  );
+  color: #ffffff;
+}
+
+.completion-heading strong,
+.completion-panel p {
+  color: #ffffff;
+}
+
+.completion-panel .progress-track {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.completion-panel .progress-fill {
+  background: #ffffff;
+}
+
+/* Gradient progress bars */
+
+.progress-fill {
+  background: linear-gradient(
+    90deg,
+    #8653dd,
+    #a78bfa
+  );
+}
+
+/* Translucent task cards */
+
+.task-card {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.92),
+    rgba(250, 245, 255, 0.65)
+  );
+}
+
+.task-card-footer {
+  border-top-color: rgba(124, 58, 237, 0.12);
+}
+
+/* Subtle hover effects */
+
+@media (hover: hover) {
+  .space-card:hover,
+  .task-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(76, 29, 149, 0.13);
+  }
+}
+
+/* Accessibility */
+
+.space-card:focus-visible,
+.sidebar nav a:focus-visible {
+  outline: 3px solid #6d28d9;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stat-card,
+  .space-card,
+  .task-card,
+  .completion-panel,
+  .progress-fill {
+    transition: none;
+  }
+
+  .space-card:hover,
+  .task-card:hover {
+    transform: none;
+  }
+}
+
+
+

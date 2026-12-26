@@ -1,6 +1,7 @@
 
 import { useTaskStore } from '../store/taskStore'
 import TaskDataStatus from '../components/TaskDataStatus'
+import TaskList from '../components/TaskList'
 
 function TasksPage() {
   const tasks = useTaskStore((state) => state.tasks)
@@ -18,20 +19,13 @@ function TasksPage() {
       <TaskDataStatus />
 
       {hasLoaded && (
-        tasks.length === 0 ? (
-          <p className="data-message">
-            No tasks available.
+        <>
+          <p className="list-summary">
+            {tasks.length} tasks
           </p>
-        ) : (
-          <ul className="task-preview-list">
-            {tasks.map((task) => (
-              <li key={task.id}>
-                <strong>{task.title}</strong>
-                <span>{task.category}</span>
-              </li>
-            ))}
-          </ul>
-        )
+
+          <TaskList tasks={tasks} />
+        </>
       )}
     </section>
   )

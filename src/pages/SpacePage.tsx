@@ -2,7 +2,11 @@
 import { useParams } from 'react-router-dom'
 import { useTaskStore } from '../store/taskStore'
 import { categories } from '../utils/categories'
+import { getCompletionPercentage } from '../utils/taskUtils'
+
 import TaskDataStatus from '../components/TaskDataStatus'
+import TaskList from '../components/TaskList'
+import ProgressBar from '../components/ProgressBar'
 import NotFoundPage from './NotFoundPage'
 
 function SpacePage() {
@@ -25,30 +29,52 @@ function SpacePage() {
     (task) => task.category === selectedCategory
   )
 
+  const completed = spaceTasks.filter(
+    (task) => task.status === 'Completed'
+  ).length
+
+  const percentage =
+    getCompletionPercentage(spaceTasks)
+
   return (
     <section className="page">
       <header className="page-header">
         <h1>{selectedCategory}</h1>
-        <p>Manage your {selectedCategory.toLowerCase()} tasks.</p>
+
+        <p>
+          Manage your {selectedCategory.toLowerCase()} tasks.
+        </p>
       </header>
 
       <TaskDataStatus />
 
       {hasLoaded && (
-        spaceTasks.length === 0 ? (
-          <p className="data-message">
-            No tasks in this space.
+        <>
+          <section className="completion-panel">
+            <div className="completion-heading">
+              <h2>Space progress</h2>
+              <strong>{percentage}%</strong>
+            </div>
+
+            <ProgressBar
+              percentage={percentage}
+              label={`${selectedCategory} task completion`}
+            />
+
+            <p>
+              {completed} of {spaceTasks.length} tasks completed
+            </p>
+          </section>
+
+          <p className="list-summary">
+            {spaceTasks.length} tasks
           </p>
-        ) : (
-          <ul className="task-preview-list">
-            {spaceTasks.map((task) => (
-              <li key={task.id}>
-                <strong>{task.title}</strong>
-                <span>{task.status}</span>
-              </li>
-            ))}
-          </ul>
-        )
+
+          <TaskList
+            tasks={spaceTasks}
+            emptyMessage="No tasks in this space yet."
+          />
+        </>
       )}
     </section>
   )
