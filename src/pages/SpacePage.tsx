@@ -1,22 +1,21 @@
-
 import { useParams } from 'react-router-dom'
+
 import { useTaskStore } from '../store/taskStore'
+import { useTaskFilters } from '../hooks/useTaskFilters'
+
 import { categories } from '../utils/categories'
 import { getCompletionPercentage } from '../utils/taskUtils'
 
 import TaskDataStatus from '../components/TaskDataStatus'
-import TaskList from '../components/TaskList'
 import ProgressBar from '../components/ProgressBar'
-import NotFoundPage from './NotFoundPage'
+import TaskList from '../components/TaskList'
 import AddTaskButton from '../components/AddTaskButton'
+import TaskFiltersBar from '../components/TaskFiltersBar'
+
+import NotFoundPage from './NotFoundPage'
 
 function SpacePage() {
   const { category } = useParams()
-
-  const tasks = useTaskStore((state) => state.tasks)
-  const hasLoaded = useTaskStore(
-    (state) => state.hasLoaded
-  )
 
   const selectedCategory = categories.find(
     (item) => item.toLowerCase() === category
@@ -26,9 +25,35 @@ function SpacePage() {
     return <NotFoundPage />
   }
 
-  const spaceTasks = tasks.filter(
-    (task) => task.category === selectedCategory
+  return (
+    <SpaceContent
+      key={selectedCategory}
+      category={selectedCategory}
+    />
   )
+}
+
+interface SpaceContentProps {
+  category: (typeof categories)[number]
+}
+
+function SpaceContent({ category }: SpaceContentProps) {
+  const tasks = useTaskStore((state) => state.tasks)
+
+  const hasLoaded = useTaskStore(
+    (state) => state.hasLoaded
+  )
+
+  const spaceTasks = tasks.filter(
+    (task) => task.category === category
+  )
+
+  const {
+    filters,
+    filteredTasks,
+    updateFilter,
+    resetFilters,
+  } = useTaskFilters(spaceTasks)
 
   const completed = spaceTasks.filter(
     (task) => task.status === 'Completed'
@@ -41,15 +66,15 @@ function SpacePage() {
     <section className="page">
       <header className="page-header page-header-actions">
         <div>
-            <h1>{selectedCategory}</h1>
+          <h1>{category}</h1>
 
-            <p>
-            Manage your {selectedCategory.toLowerCase()} tasks.
-            </p>
+          <p>
+            Manage your {category.toLowerCase()} tasks.
+          </p>
         </div>
 
-        <AddTaskButton category={selectedCategory} />
-    </header>
+        <AddTaskButton category={category} />
+      </header>
 
       <TaskDataStatus />
 
@@ -63,21 +88,31 @@ function SpacePage() {
 
             <ProgressBar
               percentage={percentage}
-              label={`${selectedCategory} task completion`}
+              label={`${category} task completion`}
             />
 
             <p>
-              {completed} of {spaceTasks.length} tasks completed
+              {completed} of {spaceTasks.length} tasks
+              completed
             </p>
           </section>
 
-          <p className="list-summary">
-            {spaceTasks.length} tasks
-          </p>
+          <TaskFiltersBar
+            filters={filters}
+            onChange={updateFilter}
+            onReset={resetFilters}
+            totalCount={spaceTasks.length}
+            resultCount={filteredTasks.length}
+            showCategory={false}
+          />
 
           <TaskList
-            tasks={spaceTasks}
-            emptyMessage="No tasks in this space yet."
+            tasks={filteredTasks}
+            emptyMessage={
+              spaceTasks.length === 0
+                ? 'No tasks in this space yet.'
+                : 'No tasks match your search or filters.'
+            }
           />
         </>
       )}
