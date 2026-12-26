@@ -1,4 +1,3 @@
-
 import type { Task } from '../types/task'
 
 const TASKS_URL = `${import.meta.env.BASE_URL}data/tasks.json`
