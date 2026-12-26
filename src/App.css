@@ -1518,7 +1518,176 @@
     grid-template-columns: 1fr;
   }
 }
+/* Compact filter toolbar */
 
+.filters-panel {
+  padding: 16px;
+  margin: 20px 0;
+}
 
+.filters-topbar {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.filters-topbar .form-field {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.filter-toggle-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid #c4b5fd;
+  border-radius: 10px;
+  background: #ede9fe;
+  color: #5b21b6;
+  font-size: 14px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.filter-toggle-button:hover {
+  background: #ddd6fe;
+}
+
+.active-filter-count {
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 50%;
+  background: #7c3aed;
+  color: white;
+  font-size: 12px;
+}
+
+#advanced-filters:not([hidden]) {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.filters-footer {
+  margin-top: 12px;
+  padding-top: 12px;
+}
+
+@media (max-width: 600px) {
+  .filters-topbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-toggle-button {
+    align-self: flex-end;
+  }
+}
+/* Keep desktop sidebar within the viewport */
+
+@media (min-width: 769px) {
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100dvh;
+    align-self: start;
+    overflow-y: auto;
+  }
+
+  .sidebar-account {
+    margin-top: auto;
+    flex-shrink: 0;
+  }
+}
+/* Refined filter layout */
+
+.filters-panel {
+  padding: 20px;
+  margin: 24px 0;
+}
+
+.filters-topbar {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.filters-topbar .form-field {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.filter-toggle-button {
+  min-height: 44px;
+  padding: 12px 18px;
+  white-space: nowrap;
+}
+
+#advanced-filters:not([hidden]) {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.filters-panel .filters-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.filters-grid .form-field {
+  margin: 0;
+  gap: 10px;
+}
+
+.filters-grid select {
+  min-height: 44px;
+}
+
+.filters-footer {
+  margin-top: 20px;
+  padding-top: 16px;
+}
+
+/* Tablet layout */
+
+@media (max-width: 1100px) {
+  .filters-panel .filters-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+  .filters-panel {
+    padding: 16px;
+  }
+
+  .filters-topbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .filter-toggle-button {
+    align-self: flex-end;
+  }
+
+  .filters-panel .filters-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
 
 
