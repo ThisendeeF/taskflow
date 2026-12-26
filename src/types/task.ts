@@ -20,3 +20,4 @@ export interface Task {
   dueDate: string
   createdAt: string
 }
+export type TaskInput = Omit<Task, 'id' | 'createdAt'>

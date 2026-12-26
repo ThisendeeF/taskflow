@@ -6,6 +6,9 @@ import {
   isDueToday,
 } from '../utils/taskUtils'
 
+import { Link } from 'react-router-dom'
+import { ArrowUpRight } from 'lucide-react'
+
 interface TaskCardProps {
   task: Task
 }
@@ -32,8 +35,19 @@ function TaskCard({ task }: TaskCardProps) {
         </span>
       </div>
 
-      <h3>{task.title}</h3>
+       <h3>
+    <Link
+        className="task-title-link"
+        to={`/tasks/${task.id}`}
+    >
+        <span>{task.title}</span>
 
+        <ArrowUpRight
+        size={18}
+        aria-hidden="true"
+        />
+    </Link>
+    </h3>
       <p className="task-description">
         {task.description}
       </p>

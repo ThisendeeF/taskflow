@@ -2,6 +2,7 @@
 import { useTaskStore } from '../store/taskStore'
 import TaskDataStatus from '../components/TaskDataStatus'
 import TaskList from '../components/TaskList'
+import AddTaskButton from '../components/AddTaskButton'
 
 function TasksPage() {
   const tasks = useTaskStore((state) => state.tasks)
@@ -11,10 +12,14 @@ function TasksPage() {
 
   return (
     <section className="page">
-      <header className="page-header">
-        <h1>All Tasks</h1>
-        <p>Manage tasks from all your spaces.</p>
-      </header>
+      <header className="page-header page-header-actions">
+        <div>
+            <h1>Overview</h1>
+            <p>Different spaces. One organised life.</p>
+        </div>
+
+        <AddTaskButton />
+    </header>
 
       <TaskDataStatus />
 

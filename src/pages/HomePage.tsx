@@ -12,6 +12,7 @@ import StatCard from '../components/StatCard'
 import ProgressBar from '../components/ProgressBar'
 import SpaceCard from '../components/SpaceCard'
 import TaskList from '../components/TaskList'
+import AddTaskButton from '../components/AddTaskButton'
 
 function HomePage() {
   const tasks = useTaskStore((state) => state.tasks)
@@ -42,9 +43,13 @@ function HomePage() {
 
   return (
     <section className="page">
-      <header className="page-header">
-        <h1>Overview</h1>
-        <p>Different spaces. One organised life.</p>
+      <header className="page-header page-header-actions">
+        <div>
+          <h1>Overview</h1>
+          <p>Different spaces. One organised life.</p>
+        </div>
+
+        <AddTaskButton />
       </header>
 
       <TaskDataStatus />

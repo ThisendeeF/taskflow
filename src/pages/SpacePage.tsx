@@ -8,6 +8,7 @@ import TaskDataStatus from '../components/TaskDataStatus'
 import TaskList from '../components/TaskList'
 import ProgressBar from '../components/ProgressBar'
 import NotFoundPage from './NotFoundPage'
+import AddTaskButton from '../components/AddTaskButton'
 
 function SpacePage() {
   const { category } = useParams()
@@ -38,13 +39,17 @@ function SpacePage() {
 
   return (
     <section className="page">
-      <header className="page-header">
-        <h1>{selectedCategory}</h1>
+      <header className="page-header page-header-actions">
+        <div>
+            <h1>{selectedCategory}</h1>
 
-        <p>
-          Manage your {selectedCategory.toLowerCase()} tasks.
-        </p>
-      </header>
+            <p>
+            Manage your {selectedCategory.toLowerCase()} tasks.
+            </p>
+        </div>
+
+        <AddTaskButton category={selectedCategory} />
+    </header>
 
       <TaskDataStatus />
 

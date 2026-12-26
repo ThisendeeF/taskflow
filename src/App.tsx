@@ -6,6 +6,9 @@ import TasksPage from './pages/TasksPage'
 import SpacePage from './pages/SpacePage'
 import NotFoundPage from './pages/NotFoundPage'
 import './App.css'
+import TaskDetailsPage from './pages/TaskDetailsPage'
+import CreateTaskPage from './pages/CreateTaskPage'
+
 
 function App() {
   return (
@@ -18,10 +21,17 @@ function App() {
             path="tasks"
             element={<TasksPage />}
           />
-
+          <Route
+            path="tasks/:id"
+            element={<TaskDetailsPage />}
+          />
           <Route
             path="spaces/:category"
             element={<SpacePage />}
+          />
+          <Route
+            path="tasks/new"
+            element={<CreateTaskPage />}
           />
 
           <Route
