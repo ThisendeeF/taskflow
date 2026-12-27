@@ -1,17 +1,130 @@
-
+/* -------------------- CSS VARIABLES -------------------- */
 :root {
-  font-family: Inter, -apple-system, BlinkMacSystemFont,
-    'Segoe UI', sans-serif;
-  color: #1e293b;
-  background-color: #f8fafc;
+  /* Purple and pink colour palette */
+  --plum: #250e2c;
+  --periwinkle: #837ab6;
+  --lavender: #9d85b6;
+  --rose: #cc8db3;
+  --pink: #f6a5c0;
+  --blush: #f7c2ca;
 
+  /* Main interface colours */
+  --white: #ffffff;
+  --primary: #59436f;
+  --primary-light: #eee5f5;
+  --text: #30243d;
+  --muted: #60546d;
+  --background: #f3e9f8;
+  --border: #ded5e6;
+  --focus: #67428c;
+
+  /* Sidebar and login */
+  --icon-text: #392443;
+  --sidebar-muted: #f2e5f6;
+  --login-muted: #f1e4f5;
+
+  /* Status and priority colours */
+  --success-text: #21583e;
+  --success-bg: #daeee2;
+  --warning-text: #77521d;
+  --warning-bg: #f8ecd5;
+  --info-text: #40527d;
+  --info-bg: #e0e4f5;
+  --high-priority-text: #8e304b;
+  --high-priority-bg: #f9dce4;
+  --low-priority-text: #514466;
+  --low-priority-bg: #e9e4f2;
+  --danger-text: #91283b;
+  --overdue-text: #992b43;
+  --validation-text: #9c263d;
+  --validation-border: #a52d43;
+
+  /* Glass effects and form controls */
+  --surface: rgba(255, 255, 255, 0.72);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.88);
+  --glass-highlight: #fff9;
+  --glass-dark-surface: #ffffff0d;
+  --glass-dark-border: #ffffff30;
+  --glass-blur: 16px;
+  --login-blur: 24px;
+  --dialog-blur: 7px;
+  --input-surface: #ffffffc9;
+  --input-border: #b8a9c4;
+  --placeholder-text: #6d6078;
+  --filter-surface: #e9dff2;
+
+  /* Backgrounds and gradients */
+  --page-gradient:
+    radial-gradient(ellipse at 96% 4%, #ec96dc88, transparent 40rem),
+    radial-gradient(ellipse at 32% 35%, #6649a079, transparent 42rem),
+    radial-gradient(ellipse at 100% 88%, #cc8db32e, transparent 45rem),
+    var(--background);
+  --sidebar-gradient:
+    radial-gradient(ellipse at 10% 100%, #a47ba35c, transparent 48%),
+    linear-gradient(158deg, #51415f, #6b5981 58%, #705b83);
+  --login-gradient:
+    radial-gradient(ellipse at 0% 80%, #805c9c90, transparent 52%),
+    radial-gradient(ellipse at 95% 0%, #7964ac9c, transparent 45%),
+    radial-gradient(ellipse at 100% 80%, #a34d7b85, transparent 44%),
+    linear-gradient(125deg, #140c23 18%, #291334 58%, #241233);
+  --button-gradient: linear-gradient(115deg, #56416e, #785b89);
+  --active-nav-gradient: linear-gradient(150deg, #f0e4f6, #c8b6dd 82%);
+  --progress-gradient: linear-gradient(90deg, #75639c, #bd7da4);
+
+  /* Shadows: inset adds a highlight inside a surface */
+  --glass-shadow: 0 8px 28px rgba(52, 31, 67, 0.07), inset 0 1px 0 var(--white);
+  --card-hover-shadow: 0 12px 26px #4b325b20, inset 0 1px 0 var(--white);
+  --button-shadow: 0 5px 14px #4e346329;
+  --active-nav-shadow:
+    inset 0 1px 2px var(--white),
+    inset 0 -2px 5px #75618b35,
+    0 0 0 1px #c3a6dc80,
+    0 5px 9px #30213e5e;
+
+  /* Family and frequently used text sizes (rem follows browser font size) */
+  --font-body: "Plus Jakarta Sans", Inter, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  --text-xs: 0.6875rem;
+  --text-sm: 0.75rem;
+  --text-label: 0.8125rem;
+  --text-md: 0.875rem;
+  --text-base: 1rem;
+
+  /* Spacing scale */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.25rem;
+  --space-xl: 1.5rem;
+  --space-2xl: 2rem;
+  --space-3xl: 3rem;
+
+  /* Reusable dimensions and transitions */
+  --sidebar-width: 252px;
+  --control-height: 44px;
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+  --radius-pill: 999px;
+  --transition-fast: 180ms ease;
+  --transition-progress: 250ms ease;
+}
+
+/* -------------------- BASE STYLES -------------------- */
+html {
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--background);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -32,12 +145,17 @@ button {
   cursor: pointer;
 }
 
+button:disabled {
+  cursor: not-allowed;
+}
+
 a {
   color: inherit;
   text-decoration: none;
 }
 
+/* -------------------- ACCESSIBILITY -------------------- */
 :focus-visible {
-  outline: 3px solid #6366f1;
-  outline-offset: 4px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }

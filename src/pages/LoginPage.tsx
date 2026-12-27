@@ -73,6 +73,11 @@ function LoginPage() {
 
   return (
     <main className="login-layout">
+      <div className="login-art" aria-hidden="true">
+        <div className="login-ribbon ribbon-one" />
+        <div className="login-ribbon ribbon-two" />
+        <div className="login-ribbon ribbon-three" />
+      </div>
       <section
         className="login-card"
         aria-labelledby="login-heading"

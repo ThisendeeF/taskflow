@@ -1,3 +1,4 @@
+import { CircleCheck, Clock, ListTodo, LoaderCircle } from 'lucide-react'
 
 interface StatCardProps {
   label: string
@@ -5,14 +6,24 @@ interface StatCardProps {
   variant?: 'primary' | 'warning' | 'info' | 'success'
 }
 
-function StatCard({
-  label,
-  value,
-  variant = 'primary',
-}: StatCardProps) {
+const statIcons = {
+  primary: ListTodo,
+  warning: Clock,
+  info: LoaderCircle,
+  success: CircleCheck,
+}
+
+function StatCard({ label, value, variant = 'primary' }: StatCardProps) {
+  const Icon = statIcons[variant]
+
   return (
     <article className={`stat-card stat-${variant}`}>
-      <h2>{label}</h2>
+      <div className="stat-heading">
+        <h2>{label}</h2>
+        <span className="stat-icon">
+          <Icon size={20} aria-hidden="true" />
+        </span>
+      </div>
       <p>{value}</p>
     </article>
   )

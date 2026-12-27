@@ -1,7 +1,8 @@
-
 import { Link } from 'react-router-dom'
+import { ArrowUpRight } from 'lucide-react'
 import type { Task, TaskCategory } from '../types/task'
 import { getCompletionPercentage } from '../utils/taskUtils'
+import { categoryIcons } from '../utils/categoryIcons'
 import ProgressBar from './ProgressBar'
 
 interface SpaceCardProps {
@@ -9,38 +10,33 @@ interface SpaceCardProps {
   tasks: Task[]
 }
 
-function SpaceCard({
-  category,
-  tasks,
-}: SpaceCardProps) {
-  const completed = tasks.filter(
-    (task) => task.status === 'Completed'
-  ).length
-
+function SpaceCard({ category, tasks }: SpaceCardProps) {
+  const completed = tasks.filter((task) => task.status === 'Completed').length
   const percentage = getCompletionPercentage(tasks)
+  const Icon = categoryIcons[category]
 
   return (
     <Link
-      className="space-card"
+      className={`space-card space-${category.toLowerCase()}`}
       to={`/spaces/${category.toLowerCase()}`}
     >
+      <div className="space-card-top">
+        <span className="space-icon">
+          <Icon size={22} aria-hidden="true" />
+        </span>
+        <ArrowUpRight size={19} className="space-arrow" aria-hidden="true" />
+      </div>
+
       <div className="space-card-heading">
         <h3>{category}</h3>
         <span>{tasks.length} tasks</span>
       </div>
 
-      <p>
-        {completed} of {tasks.length} completed
-      </p>
-
-      <ProgressBar
-        percentage={percentage}
-        label={`${category} completion`}
-      />
-
-      <span className="space-percentage">
-        {percentage}% complete
-      </span>
+      <div className="space-progress-label">
+        <span>{completed} of {tasks.length} completed</span>
+        <strong>{percentage}%</strong>
+      </div>
+      <ProgressBar percentage={percentage} label={`${category} completion`} />
     </Link>
   )
 }
