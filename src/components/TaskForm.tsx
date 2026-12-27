@@ -5,12 +5,11 @@ import { Link } from 'react-router-dom'
 
 import type {
   TaskInput,
-  TaskCategory,
   TaskPriority,
   TaskStatus,
 } from '../types/task'
 
-import { categories } from '../utils/categories'
+import { useTaskStore } from '../store/taskStore'
 import { validateTask } from '../utils/taskValidation'
 
 interface TaskFormProps {
@@ -26,13 +25,14 @@ function TaskForm({
   cancelPath,
   onSubmit,
 }: TaskFormProps) {
+  const spaces = useTaskStore((state) => state.spaces)
   const [values, setValues] = useState(initialValues)
 
   const [touched, setTouched] = useState<
     Partial<Record<keyof TaskInput, boolean>>
   >({})
 
-  const errors = validateTask(values)
+  const errors = validateTask(values, spaces)
   const isValid = Object.keys(errors).length === 0
 
   function updateField<K extends keyof TaskInput>(
@@ -158,11 +158,11 @@ function TaskForm({
             onChange={(event) =>
               updateField(
                 'category',
-                event.target.value as TaskCategory
+                event.target.value
               )
             }
           >
-            {categories.map((category) => (
+            {spaces.map((category) => (
               <option key={category} value={category}>
                 {category}
               </option>

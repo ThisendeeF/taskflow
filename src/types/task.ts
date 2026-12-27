@@ -3,12 +3,8 @@ export type TaskPriority = 'Low' | 'Medium' | 'High'
 
 export type TaskStatus = 'Pending' | 'In Progress' | 'Completed'
 
-export type TaskCategory =
-  | 'University'
-  | 'Work'
-  | 'Personal'
-  | 'Health'
-  | 'Other'
+// A task belongs to one of the default or user-created spaces.
+export type TaskCategory = string
 
 export interface Task {
   id: number

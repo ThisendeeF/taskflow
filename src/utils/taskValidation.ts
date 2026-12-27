@@ -1,13 +1,13 @@
 
-import type { TaskInput } from '../types/task'
-import { categories } from './categories'
+import type { TaskCategory, TaskInput } from '../types/task'
 
 export type TaskFormErrors = Partial<
   Record<keyof TaskInput, string>
 >
 
 export function validateTask(
-  input: TaskInput
+  input: TaskInput,
+  spaces: TaskCategory[]
 ): TaskFormErrors {
   const errors: TaskFormErrors = {}
 
@@ -30,7 +30,7 @@ export function validateTask(
       'Description cannot exceed 500 characters.'
   }
 
-  if (!categories.includes(input.category)) {
+  if (!spaces.includes(input.category)) {
     errors.category = 'Select a valid workspace.'
   }
 

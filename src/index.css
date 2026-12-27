@@ -14,7 +14,7 @@
   --primary-light: #eee5f5;
   --text: #30243d;
   --muted: #60546d;
-  --background: #f3e9f8;
+  --background: #f6f2f8;
   --border: #ded5e6;
   --focus: #67428c;
 
@@ -55,8 +55,8 @@
 
   /* Backgrounds and gradients */
   --page-gradient:
-    radial-gradient(ellipse at 96% 4%, #ec96dc88, transparent 40rem),
-    radial-gradient(ellipse at 32% 35%, #6649a079, transparent 42rem),
+    radial-gradient(ellipse at 96% 4%, #f7c2ca88, transparent 40rem),
+    radial-gradient(ellipse at 32% 35%, #c6b9e079, transparent 42rem),
     radial-gradient(ellipse at 100% 88%, #cc8db32e, transparent 45rem),
     var(--background);
   --sidebar-gradient:

@@ -9,7 +9,7 @@ import { ArrowLeft } from 'lucide-react'
 
 import type { TaskInput } from '../types/task'
 import { useTaskStore } from '../store/taskStore'
-import { categories } from '../utils/categories'
+import { getSpacePath } from '../utils/categories'
 import TaskForm from '../components/TaskForm'
 import TaskDataStatus from '../components/TaskDataStatus'
 
@@ -17,6 +17,7 @@ function CreateTaskPage() {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
 
+  const spaces = useTaskStore((state) => state.spaces)
   const addTask = useTaskStore((state) => state.addTask)
   const hasLoaded = useTaskStore(
     (state) => state.hasLoaded
@@ -26,7 +27,7 @@ function CreateTaskPage() {
 
   const requestedCategory = searchParams.get('category')
 
-  const selectedCategory = categories.find(
+  const selectedCategory = spaces.find(
     (category) => category === requestedCategory
   )
 
@@ -40,7 +41,7 @@ function CreateTaskPage() {
   }
 
   const cancelPath = selectedCategory
-    ? `/spaces/${selectedCategory.toLowerCase()}`
+    ? getSpacePath(selectedCategory)
     : '/tasks'
 
   function handleCreate(input: TaskInput) {

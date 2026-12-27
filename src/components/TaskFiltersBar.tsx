@@ -8,7 +8,6 @@ import {
 } from 'lucide-react'
 
 import type {
-  TaskCategory,
   TaskPriority,
   TaskStatus,
 } from '../types/task'
@@ -18,7 +17,7 @@ import type {
   TaskSortOption,
 } from '../types/taskFilters'
 
-import { categories } from '../utils/categories'
+import { useTaskStore } from '../store/taskStore'
 
 interface TaskFiltersBarProps {
   filters: TaskFilters
@@ -42,6 +41,7 @@ function TaskFiltersBar({
   resultCount,
   showCategory = true,
 }: TaskFiltersBarProps) {
+  const spaces = useTaskStore((state) => state.spaces)
   const [isExpanded, setIsExpanded] = useState(false)
 
   const activeFilterCount = [
@@ -127,11 +127,11 @@ function TaskFiltersBar({
                 id="filter-category"
                 value={filters.category}
                 onChange={(event) =>
-                  onChange('category', event.target.value as TaskCategory | 'All')
+                  onChange('category', event.target.value)
                 }
               >
                 <option value="All">All spaces</option>
-                {categories.map((category) => (
+                {spaces.map((category) => (
                   <option key={category} value={category}>{category}</option>
                 ))}
               </select>

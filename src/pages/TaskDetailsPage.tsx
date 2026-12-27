@@ -20,6 +20,7 @@ import ConfirmDialog from '../components/ConfirmDialog'
 
 import { useTaskStore } from '../store/taskStore'
 import { formatDate, isOverdue } from '../utils/taskUtils'
+import { getSpacePath } from '../utils/categories'
 import TaskDataStatus from '../components/TaskDataStatus'
 import NotFoundPage from './NotFoundPage'
 
@@ -118,7 +119,7 @@ function TaskDetailsPage() {
         <div className="task-card-header">
           <span className="detail-category">
             <FolderOpen size={18} aria-hidden="true" />
-            {task.category}
+            <span>{task.category}</span>
           </span>
 
           <span
@@ -169,7 +170,7 @@ function TaskDetailsPage() {
             <dd>
               <Link
                 className="workspace-link"
-                to={`/spaces/${task.category.toLowerCase()}`}
+                to={getSpacePath(task.category)}
               >
                 {task.category}
               </Link>

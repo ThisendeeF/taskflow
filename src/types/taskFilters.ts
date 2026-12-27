@@ -14,7 +14,7 @@ export type TaskSortOption =
 
 export interface TaskFilters {
   search: string
-  category: TaskCategory | 'All'
+  category: TaskCategory // 'All' means no workspace filter.
   priority: TaskPriority | 'All'
   status: TaskStatus | 'All'
   sortBy: TaskSortOption

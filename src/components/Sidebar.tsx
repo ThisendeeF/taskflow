@@ -1,13 +1,14 @@
 import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
-import { LayoutDashboard, ListChecks, ListTodo, LogOut, Menu, X } from 'lucide-react'
-import { categories } from '../utils/categories'
+import { LayoutDashboard, ListChecks, ListTodo, LogOut, Menu, Plus, X } from 'lucide-react'
+import { defaultCategories, getSpacePath } from '../utils/categories'
 import { categoryIcons } from '../utils/categoryIcons'
 import { useTaskStore } from '../store/taskStore'
 import { useAuthStore } from '../store/authStore'
 
 function Sidebar() {
   const tasks = useTaskStore((state) => state.tasks)
+  const spaces = useTaskStore((state) => state.spaces)
   const signOut = useAuthStore((state) => state.signOut)
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -59,17 +60,20 @@ function Sidebar() {
 
         <div className="nav-section">
           <h2 className="nav-heading">My Spaces</h2>
-          {categories.map((category) => {
-            const Icon = categoryIcons[category]
+          {spaces.map((category) => {
+            const Icon = defaultCategories.includes(category)
+              ? categoryIcons[category]
+              : categoryIcons.Other
 
             return (
               <NavLink
                 key={category}
-                to={`/spaces/${category.toLowerCase()}`}
+                to={getSpacePath(category)}
                 onClick={closeMenu}
               >
                 <span className="nav-label">
-                  <Icon size={18} aria-hidden="true" /> {category}
+                  <Icon size={18} aria-hidden="true" />
+                  <span className="nav-name">{category}</span>
                 </span>
                 <span className="task-count">
                   {tasks.filter((task) => task.category === category).length}
@@ -77,6 +81,15 @@ function Sidebar() {
               </NavLink>
             )
           })}
+
+          <NavLink
+            className="add-space-link"
+            to="/new-space"
+            onClick={closeMenu}
+          >
+            <Plus size={18} aria-hidden="true" />
+            Add space
+          </NavLink>
         </div>
       </nav>
 

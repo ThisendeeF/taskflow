@@ -1,9 +1,9 @@
-import { useParams } from 'react-router-dom'
+import { useLocation, useParams } from 'react-router-dom'
 
 import { useTaskStore } from '../store/taskStore'
 import { useTaskFilters } from '../hooks/useTaskFilters'
 
-import { categories } from '../utils/categories'
+import type { TaskCategory } from '../types/task'
 import { getCompletionPercentage } from '../utils/taskUtils'
 
 import TaskDataStatus from '../components/TaskDataStatus'
@@ -16,9 +16,10 @@ import NotFoundPage from './NotFoundPage'
 
 function SpacePage() {
   const { category } = useParams()
+  const spaces = useTaskStore((state) => state.spaces)
 
-  const selectedCategory = categories.find(
-    (item) => item.toLowerCase() === category
+  const selectedCategory = spaces.find(
+    (item) => item.toLowerCase() === category?.toLowerCase()
   )
 
   if (!selectedCategory) {
@@ -34,11 +35,15 @@ function SpacePage() {
 }
 
 interface SpaceContentProps {
-  category: (typeof categories)[number]
+  category: TaskCategory
 }
 
 function SpaceContent({ category }: SpaceContentProps) {
   const tasks = useTaskStore((state) => state.tasks)
+  const location = useLocation()
+  const message = typeof location.state?.message === 'string'
+    ? location.state.message
+    : ''
 
   const hasLoaded = useTaskStore(
     (state) => state.hasLoaded
@@ -75,6 +80,12 @@ function SpaceContent({ category }: SpaceContentProps) {
 
         <AddTaskButton category={category} />
       </header>
+
+      {message && (
+        <p className="success-message" role="status">
+          {message}
+        </p>
+      )}
 
       <TaskDataStatus />
 

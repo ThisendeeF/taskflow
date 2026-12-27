@@ -12,6 +12,7 @@ import TasksPage from './pages/TasksPage'
 import SpacePage from './pages/SpacePage'
 import TaskDetailsPage from './pages/TaskDetailsPage'
 import CreateTaskPage from './pages/CreateTaskPage'
+import CreateSpacePage from './pages/CreateSpacePage'
 import EditTaskPage from './pages/EditTaskPage'
 import LoginPage from './pages/LoginPage'
 import NotFoundPage from './pages/NotFoundPage'
@@ -49,6 +50,11 @@ function App() {
             <Route
               path="tasks/:id/edit"
               element={<EditTaskPage />}
+            />
+
+            <Route
+              path="new-space"
+              element={<CreateSpacePage />}
             />
 
             <Route

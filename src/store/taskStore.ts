@@ -1,17 +1,20 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
-import type { Task, TaskInput } from '../types/task'
+import type { Task, TaskCategory, TaskInput } from '../types/task'
 import { getTasks } from '../services/taskService'
 import { getTodayDate } from '../utils/taskUtils'
+import { defaultCategories, normalizeSpaceName, validateSpaceName } from '../utils/categories'
 
 interface TaskStore {
   tasks: Task[]
+  spaces: TaskCategory[]
   loading: boolean
   error: string | null
   hasLoaded: boolean
 
   loadTasks: () => Promise<void>
+  addSpace: (name: string) => TaskCategory
   addTask: (input: TaskInput) => Task
   updateTask: (id: number, input: TaskInput) => void
   deleteTask: (id: number) => void
@@ -22,6 +25,8 @@ export const useTaskStore = create<TaskStore>()(
   persist(
     (set, get) => ({
       tasks: [],
+      // Older persisted data has no spaces field; the defaults are kept.
+      spaces: [...defaultCategories],
       loading: false,
       error: null,
       hasLoaded: false,
@@ -53,7 +58,26 @@ export const useTaskStore = create<TaskStore>()(
         }
       },
 
+      addSpace: (name) => {
+        const space = normalizeSpaceName(name)
+        const error = validateSpaceName(space, get().spaces)
+
+        if (error) {
+          throw new Error(error)
+        }
+
+        set((state) => ({
+          spaces: [...state.spaces, space],
+        }))
+
+        return space
+      },
+
       addTask: (input) => {
+        if (!get().spaces.includes(input.category)) {
+          throw new Error('Select a valid workspace.')
+        }
+
         const tasks = get().tasks
 
         const nextId =
@@ -73,6 +97,10 @@ export const useTaskStore = create<TaskStore>()(
       },
 
       updateTask: (id, input) => {
+        if (!get().spaces.includes(input.category)) {
+          throw new Error('Select a valid workspace.')
+        }
+
         if (!get().tasks.some((task) => task.id === id)) {
           throw new Error('Task not found.')
         }
@@ -118,6 +146,7 @@ export const useTaskStore = create<TaskStore>()(
 
       partialize: (state) => ({
         tasks: state.tasks,
+        spaces: state.spaces,
         hasLoaded: state.hasLoaded,
       }),
     }

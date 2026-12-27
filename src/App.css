@@ -25,6 +25,7 @@
 }
 
 .page-header h1 {
+  overflow-wrap: anywhere;
   margin: 0 0 7px;
   color: var(--plum);
   font-size: clamp(26px, 2.6vw, 34px);
@@ -145,6 +146,11 @@
   min-width: 0;
 }
 
+.nav-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .nav-label svg {
   flex-shrink: 0;
 }
@@ -174,7 +180,19 @@
   border-radius: 4px;
 }
 
+/* Keep the Add space action visible and aligned with the other links. */
+.sidebar nav a.add-space-link {
+  justify-content: center;
+  grid-column: 1 / -1;
+}
+
+.sidebar nav a.add-space-link:not(.active) {
+  border-style: dashed;
+  border-color: var(--glass-dark-border);
+}
+
 .task-count {
+  flex-shrink: 0;
   min-width: 23px;
   padding: 3px 6px;
   text-align: center;
@@ -520,7 +538,8 @@
   margin-bottom: var(--space-2xl);
 }
 
-.dashboard-section > h2 {
+.dashboard-section > h2,
+.space-section-heading h2 {
   margin: 0 0 15px;
   color: var(--plum);
   font-size: 21px;
@@ -535,6 +554,19 @@
 }
 
 /* -------------------- WORKSPACE CARDS -------------------- */
+
+.space-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.space-section-heading h2 {
+  margin: 0;
+}
 
 .spaces-grid {
   display: grid;
@@ -575,6 +607,12 @@
   --workspace-icon-bg: #e9ddf0;
 }
 
+/* Custom spaces share a neutral lavender card and folder icon. */
+.space-custom {
+  --workspace-tint: var(--primary-light);
+  --workspace-icon-bg: var(--primary-light);
+}
+
 .space-card-top,
 .space-card-heading,
 .space-progress-label {
@@ -611,6 +649,8 @@
 }
 
 .space-card-heading h3 {
+  min-width: 0;
+  overflow-wrap: anywhere;
   margin: 0;
   font-size: var(--text-base);
   font-weight: 700;
@@ -785,6 +825,7 @@
 }
 
 .detail-category {
+  max-width: 100%;
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
@@ -794,6 +835,15 @@
   color: var(--primary);
   font-size: var(--text-md);
   font-weight: 650;
+}
+
+.detail-category svg {
+  flex-shrink: 0;
+}
+
+.detail-category span {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .task-details-panel h2 {
@@ -860,6 +910,15 @@
 }
 
 /* -------------------- FORMS AND VALIDATION -------------------- */
+
+/* Space creation reuses the task form styling with a narrower panel. */
+.space-form {
+  max-width: 540px;
+}
+
+.space-form .form-hint {
+  margin: 0;
+}
 
 .form-instructions {
   margin: 0 0 var(--space-xl);

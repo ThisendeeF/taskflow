@@ -5,13 +5,13 @@ import {
   HeartPulse,
   UserRound,
 } from 'lucide-react'
-import type { TaskCategory } from '../types/task'
 
-// Shared icons keep workspace navigation and cards consistent.
-export const categoryIcons = {
+// The five original spaces have distinct icons.
+// Other is also the fallback icon for a custom space.
+export const categoryIcons: Record<string, typeof Folder> = {
   University: GraduationCap,
   Work: BriefcaseBusiness,
   Personal: UserRound,
   Health: HeartPulse,
   Other: Folder,
-} satisfies Record<TaskCategory, typeof Folder>
+}

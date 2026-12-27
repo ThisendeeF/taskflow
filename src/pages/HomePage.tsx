@@ -1,6 +1,7 @@
 
 import { useTaskStore } from '../store/taskStore'
-import { categories } from '../utils/categories'
+import { Link } from 'react-router-dom'
+import { Plus } from 'lucide-react'
 import {
   getCompletionPercentage,
   isOverdue,
@@ -16,6 +17,7 @@ import AddTaskButton from '../components/AddTaskButton'
 
 function HomePage() {
   const tasks = useTaskStore((state) => state.tasks)
+  const spaces = useTaskStore((state) => state.spaces)
   const hasLoaded = useTaskStore(
     (state) => state.hasLoaded
   )
@@ -98,10 +100,16 @@ function HomePage() {
           </section>
 
           <section className="dashboard-section">
-            <h2>Your spaces</h2>
+            <div className="space-section-heading">
+              <h2>Your spaces</h2>
+              <Link className="secondary-button" to="/new-space">
+                <Plus size={18} aria-hidden="true" />
+                Add space
+              </Link>
+            </div>
 
             <div className="spaces-grid">
-              {categories.map((category) => (
+              {spaces.map((category) => (
                 <SpaceCard
                   key={category}
                   category={category}
